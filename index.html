@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1320">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Money">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<title>My Money</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1320;--panel:#151f30;--panel2:#1c2a3d;--text:#f4f7fb;--muted:#9eacbf;--green:#48d597;--red:#ff7777;--blue:#85baff;--line:#2a3950}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-width:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{width:100%;max-width:760px;margin:auto;padding:18px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px;gap:12px}.top h1{font-size:28px;margin:0}.top-brand{display:flex;align-items:center;gap:12px;min-width:0}.top-logo{width:52px;height:52px;border-radius:14px;object-fit:cover;flex-shrink:0;border:1px solid var(--line);background:var(--panel2)}.sub{color:var(--muted);font-size:12px;letter-spacing:.1em}.tabs,.periods{display:flex;gap:5px;margin:14px 0;max-width:100%}.tabs button,.periods button{flex:1;min-width:0;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:10px 6px;border-radius:12px;font:inherit;font-size:13px;line-height:1.15}.tabs button.active,.periods button.active{background:#29415c;color:white;border-color:#52759b}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;min-width:0;max-width:100%;overflow:hidden}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--panel2);border-radius:13px;padding:13px;min-width:0}.metric small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.metric strong{display:block;font-size:23px;margin-top:7px;overflow-wrap:anywhere}.green{color:var(--green)}.red{color:var(--red)}.muted{color:var(--muted)}h2{font-size:19px;margin:5px 0 12px}label{display:block;color:var(--muted);font-size:14px;margin:13px 0 7px}
+input,select{display:block;width:100%;max-width:100%;min-width:0;min-height:50px;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#0e1827;color:var(--text);font:inherit;line-height:1.25;box-shadow:none}input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;padding:12px 10px;font-size:16px;overflow:hidden}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}input[type=date]::-webkit-calendar-picker-indicator{margin:0 0 0 4px;opacity:.85}input:focus,select:focus{outline:2px solid #287ac0;outline-offset:1px}
+button.primary{width:100%;min-height:52px;padding:14px;border:0;border-radius:13px;background:var(--green);color:#062116;font-weight:700;font-size:16px;margin-top:16px}button.secondary{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text)}.row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}.row:last-child{border:0}.row-title{font-weight:600;overflow-wrap:anywhere}.row-meta{font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.amount{font-weight:700;white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:25px 8px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.bar{height:8px;background:#26364b;border-radius:20px;overflow:hidden;margin:7px 0 12px}.bar span{display:block;height:100%;background:var(--blue)}.hidden{display:none!important}.disclosure{border:1px solid var(--line);border-radius:15px;background:var(--panel);margin:12px 0;overflow:hidden}.disclosure summary{cursor:pointer;list-style:none;padding:16px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:10px}.disclosure summary::-webkit-details-marker{display:none}.disclosure summary:after{content:'＋';color:var(--muted);font-size:20px}.disclosure[open] summary:after{content:'−'}.disclosure-body{padding:0 16px 17px}.section-note{margin:0 0 12px}.footnote{text-align:center;margin-top:24px}.history-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.year-nav{display:flex;align-items:center;gap:8px}.year-nav strong{font-size:18px;min-width:52px;text-align:center}.month-picker{position:relative;margin:4px 0 14px}.month-picker-btn{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;font-weight:650}.month-menu{display:none;margin-top:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}.month-menu.open{display:block}.month-menu button{width:100%;text-align:left;padding:13px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);font:inherit}.month-menu button:last-child{border-bottom:0}.month-menu button.active{background:#29415c;color:white}.month-weeks{display:flex;flex-direction:column;gap:6px;margin-top:4px}.selected-month-title{font-size:16px;font-weight:700;margin:6px 0 10px}.week-pick{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:12px 11px;margin:5px 0;border:1px solid var(--line);border-radius:11px;background:#101b2b;color:var(--text);text-align:left;font:inherit}.week-pick.active{border-color:#5c8dbb;background:#243b55}.week-pick small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.week-pick b{white-space:nowrap;font-size:13px}.week-detail{margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}.week-detail h3{font-size:17px;margin:0 0 12px}.week-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.week-totals .metric{padding:10px}.week-totals .metric strong{font-size:16px}.week-activity{margin-top:12px}
+@media(max-width:380px){main{padding-left:12px;padding-right:12px}.tabs{gap:5px}.tabs button{padding:11px 10px;font-size:14px}.card{padding:14px}input[type=date]{font-size:15px;padding-left:8px;padding-right:8px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div class="top-brand"><img class="top-logo" src="icon-192.png" width="52" height="52" alt="My Money logo"><div><h1>My Money</h1><div class="sub">YOUR PERSONAL MONEY TRACKER</div></div></div></header>
+<nav class="tabs" id="tabs" aria-label="Main sections"><button class="active" data-tab="overview">Overview</button><button data-tab="income">Income</button><button data-tab="spending">Spending</button><button data-tab="history">History</button></nav>
+<section id="overview">
+<div class="periods" id="periods"></div>
+<div class="grid">
+<div class="metric"><small>Money received</small><strong class="green" id="received">$0.00</strong></div>
+<div class="metric"><small>Money spent</small><strong class="red" id="spent">$0.00</strong></div>
+<div class="metric"><small>Expected from hours</small><strong id="expected">$0.00</strong></div>
+<div class="metric"><small>Money left over</small><strong id="net">$0.00</strong></div>
+</div>
+<div class="card"><h2>Recent activity</h2><div id="recent"></div></div>
+
+</section>
+<section id="income" class="hidden">
+<div class="card"><h2>Record money received</h2><p class="hint section-note">Add money when you actually get paid or receive it.</p>
+<label for="payAmount">Amount received ($)</label><input id="payAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+<label for="payDate">Date received</label><input id="payDate" type="date">
+<label for="payNote">What was it from? (optional)</label><input id="payNote" type="text" maxlength="80" placeholder="e.g. Paycheck, birthday money">
+<button class="primary" id="addPay">Save money received</button></div>
+<details class="disclosure"><summary>Track work hours (optional)</summary><div class="disclosure-body"><p class="hint section-note">Use this if you want to estimate what you'll earn from a shift. It won't count as money received until you log the payment above.</p>
+<label for="job">Job / workplace</label><input id="job" type="text" maxlength="80" placeholder="e.g. Weekend work">
+<label for="shiftDate">Date worked</label><input id="shiftDate" type="date">
+<label for="hours">Hours worked</label><input id="hours" type="number" min="0" step="0.25" inputmode="decimal" placeholder="e.g. 5.5">
+<label for="wage">Hourly wage ($)</label><input id="wage" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 15">
+<div class="hint" id="shiftPreview">Estimated pay: $0.00</div><button class="primary" id="addShift">Save work hours</button></div></details>
+</section>
+<section id="spending" class="hidden">
+<div class="card"><h2>Record a purchase</h2>
+<label for="expenseAmount">Amount spent ($)</label><input id="expenseAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+<label for="category">Category</label><select id="category"><option>Food &amp; drinks</option><option>Gas</option><option>Clothing</option><option>Entertainment</option><option>Car expenses</option><option>Subscriptions</option><option>Savings</option><option>School</option><option>Sports</option><option>Other</option></select>
+<label for="expenseNote">What did you buy? (optional)</label><input id="expenseNote" type="text" maxlength="80" placeholder="e.g. Lunch">
+<label for="expenseDate">Date</label><input id="expenseDate" type="date">
+<button class="primary" id="addExpense">Save purchase</button></div>
+<div class="card"><h2>Spending by category</h2><div class="periods" id="spendPeriods"></div><div id="categories"></div></div>
+</section>
+<section id="history" class="hidden">
+<div class="card"><div class="history-head"><div><h2 style="margin:0">Weekly history</h2><div class="hint">Browse the year by month and week.</div></div><div class="year-nav"><button class="secondary" id="prevYear" aria-label="Previous year">‹</button><strong id="historyYear"></strong><button class="secondary" id="nextYear" aria-label="Next year">›</button></div></div><div class="month-picker"><button type="button" class="month-picker-btn" id="monthPickerBtn"><span id="monthPickerLabel">Choose month</span><span aria-hidden="true">▾</span></button><div class="month-menu" id="monthMenu"></div></div><div id="yearCalendar"></div><div class="week-detail" id="weekDetail"></div></div>
+<div class="card"><h2>All activity</h2><div class="hint">Every entry, newest first.</div><div id="historyList"></div></div>
+</section>
+<footer class="hint footnote">Your entries are saved on this device in this browser. This app does not connect to your bank.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n||0);
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const isoDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const localDate=s=>new Date(s+'T12:00:00');
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const prettyRange=(a,b)=>{const opts={month:'short',day:'numeric'};return a.getMonth()===b.getMonth()?`${a.toLocaleDateString('en-US',opts)}–${b.getDate()}`:`${a.toLocaleDateString('en-US',opts)}–${b.toLocaleDateString('en-US',opts)}`};
+['shiftDate','payDate','expenseDate'].forEach(id=>$(id).value=today());
+let entries=[];try{entries=JSON.parse(localStorage.getItem('mymoney_entries')||'[]');if(!Array.isArray(entries))entries=[]}catch(e){entries=[]}
+let period='Monthly',spendPeriod='Monthly';
+let historyYear=new Date().getFullYear();
+let selectedHistoryMonth=new Date().getMonth();
+let monthMenuOpen=false;
+let selectedWeekStart=(()=>{const d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return isoDate(d)})();
+const save=()=>{localStorage.setItem('mymoney_entries',JSON.stringify(entries));render()};
+const dateMatch=(date,p)=>{if(!date)return false;const d=new Date(date+'T12:00:00'),n=new Date();if(p==='Daily')return d.toDateString()===n.toDateString();if(p==='Weekly'){const start=new Date(n);start.setDate(n.getDate()-n.getDay());start.setHours(0,0,0,0);const end=new Date(start);end.setDate(end.getDate()+7);return d>=start&&d<end}if(p==='Monthly')return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear();return d.getFullYear()===n.getFullYear()};
+const amount=e=>e.type==='shift'?e.hours*e.wage:e.amount;
+const label=e=>e.note||e.job||e.category||({payment:'Money received',shift:'Work hours',expense:'Purchase'}[e.type]||'Entry');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function row(e,del=false){const sign=e.type==='expense'?'−':'+',cls=e.type==='expense'?'red':e.type==='shift'||e.type==='payment'?'green':'';const detail=e.type==='shift'?`${e.hours} hours × ${money(e.wage)}/hr`:e.type==='expense'?e.category:e.type==='payment'?'Money received':'Activity';return `<div class="row"><div style="min-width:0;flex:1"><div class="row-title">${esc(label(e))}</div><div class="row-meta">${esc(e.date)} · ${detail}</div></div><div style="display:flex;align-items:center;gap:9px"><span class="amount ${cls}">${sign}${money(amount(e))}</span>${del?`<button class="secondary" data-del="${e.id}" aria-label="Delete entry">×</button>`:''}</div></div>`}
+function periods(id,value,change){const el=$(id);el.innerHTML='';[['Daily','Day'],['Weekly','Week'],['Monthly','Month'],['Yearly','Year']].forEach(([p,t])=>{const b=document.createElement('button');b.textContent=t;b.className=value===p?'active':'';b.onclick=()=>change(p);el.append(b)})}
+function render(){const v=entries.filter(e=>dateMatch(e.date,period)),received=v.filter(e=>e.type==='payment').reduce((s,e)=>s+e.amount,0),spent=v.filter(e=>e.type==='expense').reduce((s,e)=>s+e.amount,0),expected=v.filter(e=>e.type==='shift').reduce((s,e)=>s+amount(e),0);$('received').textContent=money(received);$('spent').textContent=money(spent);$('expected').textContent=money(expected);$('net').textContent=money(received-spent);$('net').className=received-spent>=0?'green':'red';
+const sorted=entries.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));$('recent').innerHTML=sorted.length?sorted.slice(0,5).map(e=>row(e)).join(''):'<div class="empty">No activity yet. Add money received or record a purchase.</div>';
+const sv=entries.filter(e=>e.type==='expense'&&dateMatch(e.date,spendPeriod)),cats=['Food & drinks','Gas','Clothing','Entertainment','Car expenses','Subscriptions','Savings','School','Sports','Other'],totals=cats.map(c=>[c,sv.filter(e=>e.category===c).reduce((s,e)=>s+e.amount,0)]).filter(x=>x[1]>0),max=Math.max(1,...totals.map(x=>x[1]));$('categories').innerHTML=totals.length?totals.map(([c,n])=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(c)}</span><b>${money(n)}</b></div><div class="bar"><span style="width:${n/max*100}%"></span></div></div>`).join(''):'<div class="empty">No spending logged for this period.</div>';
+const hv=entries.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));$('historyList').innerHTML=hv.length?hv.map(e=>row(e,true)).join(''):'<div class="empty">No activity yet.</div>';renderCalendar();
+document.querySelectorAll('#historyList [data-del]').forEach(b=>b.onclick=()=>{if(confirm('Delete this entry?')){entries=entries.filter(e=>String(e.id)!==b.dataset.del);save()}});
+$('shiftPreview').textContent='Estimated pay: '+money((+$('hours').value||0)*(+$('wage').value||0));}
+function add(type,fields){entries.push({id:Date.now()+Math.floor(Math.random()*1000),type,...fields});save()}
+$('hours').addEventListener('input',render);$('wage').addEventListener('input',render);
+$('addShift').onclick=()=>{const h=+$('hours').value,w=+$('wage').value;if(h<=0||w<=0||!$('shiftDate').value)return alert('Enter a date, valid hours, and hourly wage.');add('shift',{date:$('shiftDate').value,job:$('job').value.trim()||'Work',hours:h,wage:w});$('hours').value='';$('job').value='';render()};
+$('addPay').onclick=()=>{const a=+$('payAmount').value;if(a<=0||!$('payDate').value)return alert('Enter an amount and date.');add('payment',{date:$('payDate').value,amount:a,note:$('payNote').value.trim()||'Money received'});$('payAmount').value='';$('payNote').value=''};
+$('addExpense').onclick=()=>{const a=+$('expenseAmount').value;if(a<=0||!$('expenseDate').value)return alert('Enter an amount and date.');add('expense',{date:$('expenseDate').value,amount:a,category:$('category').value,note:$('expenseNote').value.trim()||$('category').value});$('expenseAmount').value='';$('expenseNote').value=''};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{const tab=b.dataset.tab;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));['overview','income','spending','history'].forEach(x=>$(x).classList.toggle('hidden',x!==tab))});
+function setPeriod(p){period=p;periods('periods',period,setPeriod);render()}periods('periods',period,setPeriod);function setSpendPeriod(p){spendPeriod=p;periods('spendPeriods',spendPeriod,setSpendPeriod);render()}periods('spendPeriods',spendPeriod,setSpendPeriod);
+function renderCalendar(){
+$('historyYear').textContent=historyYear;
+const jan1=new Date(historyYear,0,1),dec31=new Date(historyYear,11,31);
+let monday=addDays(jan1,-((jan1.getDay()+6)%7));
+const groups={};
+while(monday<=dec31){
+  const sunday=addDays(monday,6),firstInYear=monday<jan1?jan1:monday,month=firstInYear.getMonth();
+  (groups[month] ||= []).push({start:new Date(monday),end:sunday,key:isoDate(monday)});
+  monday=addDays(monday,7);
+}
+const monthName=new Date(historyYear,selectedHistoryMonth,1).toLocaleDateString('en-US',{month:'long'});
+$('monthPickerLabel').textContent=monthName+' '+historyYear;
+const menu=$('monthMenu');
+let menuHtml='';
+for(let m=0;m<12;m++){
+  const label=new Date(historyYear,m,1).toLocaleDateString('en-US',{month:'long'});
+  menuHtml+=`<button type="button" class="${m===selectedHistoryMonth?'active':''}" data-month="${m}">${label}</button>`;
+}
+menu.innerHTML=menuHtml;
+menu.className='month-menu'+(monthMenuOpen?' open':'');
+menu.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>{
+  selectedHistoryMonth=+b.dataset.month;
+  monthMenuOpen=false;
+  const weeks=groups[selectedHistoryMonth]||[];
+  if(weeks.length) selectedWeekStart=weeks[0].key;
+  renderCalendar();
+});
+$('monthPickerBtn').onclick=()=>{monthMenuOpen=!monthMenuOpen;menu.className='month-menu'+(monthMenuOpen?' open':'')};
+
+const weeks=groups[selectedHistoryMonth]||[];
+let html=`<div class="selected-month-title">${monthName}</div><div class="month-weeks">`;
+for(const w of weeks){
+  const weekEntries=entries.filter(e=>e.date>=isoDate(w.start)&&e.date<=isoDate(w.end));
+  const inc=weekEntries.filter(e=>e.type==='payment').reduce((a,e)=>a+e.amount,0);
+  const out=weekEntries.filter(e=>e.type==='expense').reduce((a,e)=>a+e.amount,0);
+  const net=inc-out;
+  html+=`<button class="week-pick ${selectedWeekStart===w.key?'active':''}" data-week="${w.key}"><span>${prettyRange(w.start,w.end)}<small>${weekEntries.filter(e=>e.type==='payment'||e.type==='expense').length} income/spending entries</small></span><b class="${net>=0?'green':'red'}">${net<0?'−':''}${money(Math.abs(net))}</b></button>`;
+}
+html+='</div>';
+$('yearCalendar').innerHTML=html;
+document.querySelectorAll('[data-week]').forEach(b=>b.onclick=()=>{selectedWeekStart=b.dataset.week;renderCalendar()});
+renderWeekDetail();
+}
+function renderWeekDetail(){const start=localDate(selectedWeekStart),end=addDays(start,6),keyEnd=isoDate(end),list=entries.filter(e=>e.date>=selectedWeekStart&&e.date<=keyEnd).sort((a,b)=>(b.date||'').localeCompare(a.date||''));const inc=list.filter(e=>e.type==='payment').reduce((a,e)=>a+e.amount,0),out=list.filter(e=>e.type==='expense').reduce((a,e)=>a+e.amount,0),shifts=list.filter(e=>e.type==='shift'),expected=shifts.reduce((a,e)=>a+amount(e),0),net=inc-out;$('weekDetail').innerHTML=`<h3>${prettyRange(start,end)}, ${start.getFullYear()===end.getFullYear()?end.getFullYear():start.getFullYear()+'–'+end.getFullYear()}</h3><div class="week-totals"><div class="metric"><small>Received</small><strong class="green">${money(inc)}</strong></div><div class="metric"><small>Spent</small><strong class="red">${money(out)}</strong></div><div class="metric"><small>Net</small><strong class="${net>=0?'green':'red'}">${net<0?'−':''}${money(Math.abs(net))}</strong></div></div>${shifts.length?`<p class="hint">Estimated pay from logged work hours: ${money(expected)} (not counted as received income).</p>`:''}<div class="week-activity">${list.length?list.map(e=>row(e,true)).join(''):'<div class="empty">No activity recorded for this week.</div>'}</div>`;document.querySelectorAll('#weekDetail [data-del]').forEach(b=>b.onclick=()=>{if(confirm('Delete this entry?')){entries=entries.filter(e=>String(e.id)!==b.dataset.del);save()}})}
+$('prevYear').onclick=()=>{historyYear--;monthMenuOpen=false;const d=new Date(historyYear,selectedHistoryMonth,1);d.setDate(d.getDate()-((d.getDay()+6)%7));selectedWeekStart=isoDate(d);renderCalendar()};$('nextYear').onclick=()=>{historyYear++;monthMenuOpen=false;const d=new Date(historyYear,selectedHistoryMonth,1);d.setDate(d.getDate()-((d.getDay()+6)%7));selectedWeekStart=isoDate(d);renderCalendar()};
+render();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
